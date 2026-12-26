@@ -42,6 +42,9 @@ func unprivilegedChecks(work string) error {
 		{"client-tests python-caldav", func(log io.Writer) error {
 			return run(log, repository, nil, work+"/client-tests", "python-caldav", work+"/david")
 		}},
+		{"client-tests every-request", func(log io.Writer) error {
+			return run(log, repository, nil, work+"/client-tests", "every-request", work+"/david")
+		}},
 		{"cross_builds", func(log io.Writer) error {
 			for _, architecture := range architectures {
 				if err := run(log, repository, []string{"GOARCH=" + architecture}, "go", "build", "-o", work+"/david-linux-"+architecture, "."); err != nil {

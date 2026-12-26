@@ -20,8 +20,7 @@ func (yesAnswers) Read(buffer []byte) (int, error) {
 }
 
 func event(identifier, summary string) string {
-	return fmt.Sprintf("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//david//test//EN\r\nBEGIN:VEVENT\r\nUID:%s\r\nDTSTAMP:20260105T090000Z\r\n"+
-		"DTSTART:20260105T090000Z\r\nDTEND:20260105T100000Z\r\nSUMMARY:%s\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n", identifier, summary)
+	return calendarObject(identifier, "VEVENT", "20260105T090000Z", "DTSTART:20260105T090000Z\r\nDTEND:20260105T100000Z\r\nSUMMARY:"+summary+"\r\n")
 }
 
 // vdirsyncer syncs a calendar and an address book between a directory and david, and fails unless each side receives

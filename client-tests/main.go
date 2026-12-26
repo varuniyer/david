@@ -1,5 +1,5 @@
 // Command client-tests runs one test of the david binary that its second argument names against another
-// program's client. Its first argument names the test: python-caldav, rclone, or vdirsyncer.
+// program's client. Its first argument names the test: python-caldav, rclone, vdirsyncer, or every-request.
 package main
 
 import (
@@ -140,9 +140,9 @@ func absent(path string) error {
 
 func main() {
 	err := func() error {
-		tests := map[string]func(david, work string) error{"python-caldav": pythonCaldav, "rclone": rclone, "vdirsyncer": vdirsyncer}
+		tests := map[string]func(david, work string) error{"python-caldav": pythonCaldav, "rclone": rclone, "vdirsyncer": vdirsyncer, "every-request": everyRequest}
 		if len(os.Args) != 3 || tests[os.Args[1]] == nil {
-			return errors.New("usage: go run ./client-tests python-caldav|rclone|vdirsyncer <david binary>")
+			return errors.New("usage: go run ./client-tests python-caldav|rclone|vdirsyncer|every-request <david binary>")
 		}
 		david, err := filepath.Abs(os.Args[2])
 		if err != nil {

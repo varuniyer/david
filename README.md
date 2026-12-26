@@ -36,4 +36,4 @@ You need Go and a checkout of this repository.
 - [Recurrence](docs/recurrence.md) states the occurrences that DAVid gives a recurring component and the limit of a rule's expansion.
 - [Storage](docs/storage.md) describes the files that DAVid keeps under the data directory.
 - [Builds](docs/builds.md) covers the Go release, the modules, and the checks.
-- [Tests](docs/tests.md) covers the Go tests, the implementations they compare DAVid with, and the three client tests.
+- [Tests](docs/tests.md) covers the Go tests, the implementations they compare DAVid with, and the four client tests.
